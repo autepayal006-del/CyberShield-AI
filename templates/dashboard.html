@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield AI - Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>CyberShield AI</h1>
+        <p>Security Monitoring Dashboard</p>
+
+        <form action="{{ url_for('logout') }}" method="POST">
+            <button type="submit">Logout</button>
+        </form>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>Overview</h2>
+
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <h3>Total Events</h3>
+                    <p id="totalEvents">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Suspicious Activities</h3>
+                    <p id="suspiciousActivities">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>System Status</h3>
+                    <p id="systemStatus">Loading...</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>IP Address Search</h2>
+
+            <input type="text" id="ipSearchInput"
+                   placeholder="Enter IP address">
+
+            <button type="button" id="ipSearchButton">Search IP</button>
+            <button type="button" id="ipClearButton">Clear</button>
+
+            <div id="ipSearchResults"></div>
+        </section>
+
+        <section>
+            <h2>Security Events</h2>
+
+            <input type="text" id="searchInput"
+                   placeholder="Search security events">
+
+            <button type="button" onclick="searchSecurityEvents()">
+                Search Logs
+            </button>
+
+            <button type="button" id="downloadReport">
+                Download CSV Report
+            </button>
+
+            <button type="button" onclick="window.print()">
+                Download PDF
+            </button>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>IP Address</th>
+                        <th>Event Type</th>
+                        <th>Status</th>
+                        <th>Severity</th>
+                    </tr>
+                </thead>
+
+                <tbody id="logsBody"></tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Security Analytics</h2>
+
+            <p>Total Events: <span id="analyticsTotal">0</span></p>
+            <p>Safe Events: <span id="analyticsSafe">0</span></p>
+            <p>Suspicious Events: <span id="analyticsSuspicious">0</span></p>
+
+            <canvas id="securityChart"></canvas>
+            <canvas id="eventTypeChart"></canvas>
+            <canvas id="safeSuspiciousChart"></canvas>
+        </section>
+
+        <section>
+            <h2>Security Alerts</h2>
+
+            <p>Total Alerts: <span id="totalAlerts">0</span></p>
+            <p>Pending Alerts: <span id="pendingAlerts">0</span></p>
+            <p>Reviewed Alerts: <span id="reviewedAlerts">0</span></p>
+
+            <div id="securityAlertsList"></div>
+        </section>
+
+        <section>
+            <h2>Recent Activity</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>IP Address</th>
+                        <th>Event Type</th>
+                        <th>Status</th>
+                        <th>Severity</th>
+                    </tr>
+                </thead>
+
+                <tbody id="recentActivityBody"></tbody>
+            </table>
+        </section>
+
+        <p>
+            Report Generated:
+            <span id="reportDate"></span>
+        </p>
+
+    </main>
+
+    <script>
+        window.addEventListener("beforeprint", function () {
+            const dateElement = document.getElementById("reportDate");
+
+            if (dateElement) {
+                dateElement.textContent = new Date().toLocaleString();
+            }
+        });
+    </script>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}?v=28"></script>
+
+</body>
+</html>
